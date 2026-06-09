@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-gold: #C8A96E;
+  --color-brand-cream: #F2EDE4;
+  --color-brand-saffron: #D4743A;
+  --color-brand-muted: #9A9490;
+  --color-brand-bg: #080808;
+  --color-brand-bg-alt1: #0F0F0F;
+  --color-brand-bg-alt2: #111111;
+  
+  --font-playfair: var(--font-playfair), "Times New Roman", serif;
+  --font-inter: var(--font-inter), sans-serif;
+}
+
+:root {
+  background-color: var(--color-brand-bg);
+  color: var(--color-brand-cream);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-brand-bg);
+  color: var(--color-brand-cream);
+  font-family: var(--font-inter);
+  cursor: none; /* Hide default cursor if implementing custom */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: rgba(212, 116, 58, 0.3);
+  color: #F2EDE4;
+}
+
+*:focus-visible {
+  outline: 2px solid #C8A96E;
+  outline-offset: 3px;
+}
+
+/* Base utilities to disable transitions on preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
